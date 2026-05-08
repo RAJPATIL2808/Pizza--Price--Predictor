@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Price Predictor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>🍕 Pizza Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Your Name"
+               required>
+
+        <input type="text"
+               name="contact"
+               placeholder="Enter Contact Number"
+               required>
+
+        <input type="number"
+               name="inch"
+               placeholder="Pizza Size (Inch)"
+               required>
+
+        <input type="number"
+               name="toppings"
+               placeholder="Number of Toppings"
+               required>
+
+        <input type="number"
+               name="distance"
+               placeholder="Delivery Distance (KM)"
+               required>
+
+        <button type="submit">
+            Predict Price
+        </button>
+
+    </form>
+
+    <h2>
+        {{ prediction_text }}
+    </h2>
+
+</body>
+</html>
